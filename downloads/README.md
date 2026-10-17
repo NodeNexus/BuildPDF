@@ -1,19 +1,11 @@
-# Downloads Directory
+# The APK
 
-Place your production-signed Android APK here.
+`app-release.apk` is the file the page offers and the app downloads as an update.
 
-### Default File Name
-The default file name expected by `update.json` and the website is:
-`app-release.apk`
+To publish a new version:
 
-Full path relative to site root:
-`/downloads/app-release.apk`
-
-### Replacing the APK
-1. Build your signed release APK in Android Studio (`Build > Generate Signed Bundle / APK... > APK > release`) or via Gradle:
-   ```bash
-   ./gradlew assembleRelease
-   ```
-2. Copy the resulting APK file (usually from `app/build/outputs/apk/release/app-release.apk`) into this `downloads/` directory.
-3. Compute the SHA-256 checksum and update `update.json` (you can use `scripts/update-release.ps1` on Windows or `node scripts/generate-manifest.js`).
-4. Commit and push to Git to deploy to Render.
+1. Raise `versionCode` in the app. Android refuses an update with the same or a lower number.
+2. Build the release APK in Android Studio, signed with the same key as before. With another key, Android refuses to install it over the old version.
+3. Put it here as `app-release.apk`.
+4. Run `node scripts/generate-manifest.js --notes "What changed"`. It reads the version from the APK and writes `update.json`.
+5. Run `npm test`, then commit and push.

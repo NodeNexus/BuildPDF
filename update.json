@@ -1,7 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 1,
+  "versionName": "0.1.0",
   "apkUrl": "https://buildpdf-5ui9.onrender.com/downloads/app-release.apk",
   "sha256": "7c48ab58198f2fda5eb74be4997ad6e2d187c34375ad9713d7f94a17c53f0260",
-  "releaseNotes": "Updated in-app update service and bug fixes"
+  "size": 62862049,
+  "releaseNotes": "Works fully offline: read, edit, sign, scan and convert PDFs. Looks for updates by itself."
 }

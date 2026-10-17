@@ -1,19 +1,15 @@
 {
-  "name": "buildpdf-updates",
-  "version": "1.0.0",
-  "description": "Official Android update website for BuildPDF by Vaishnav Balpande",
+  "name": "buildpdf-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Download page and update service of BuildPDF, an offline PDF app for Android",
   "scripts": {
     "start": "node scripts/serve.js",
-    "dev": "node scripts/serve.js",
-    "update-manifest": "node scripts/generate-manifest.js"
+    "test": "node --test",
+    "release": "node scripts/generate-manifest.js"
   },
-  "keywords": [
-    "buildpdf",
-    "android",
-    "apk-hosting",
-    "app-updates",
-    "render-static-site"
-  ],
-  "author": "Vaishnav Balpande <vaishdev.work@gmail.com>",
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }
