@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildPDF by Vaishnav Balpande</title>
+<meta name="description" content="A PDF app for Android that never uploads a file. This is its download page and the service that brings its updates.">
+<link rel="canonical" href="https://nodenexus.github.io/BuildPDF/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BuildPDF by Vaishnav Balpande">
+<meta property="og:description" content="A PDF app for Android that never uploads a file. This is its download page and the service that brings its updates.">
+<meta property="og:url" content="https://nodenexus.github.io/BuildPDF/">
+<meta property="og:image" content="https://nodenexus.github.io/BuildPDF/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/BuildPDF">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>BuildPDF</h1><p class="lead">A PDF app for Android that never uploads a file. This is its download page and the service that brings its updates.</p><div class="actions"><a class="pill dark" href="https://buildpdf-5ui9.onrender.com">Open the live app</a><a class="pill" href="https://github.com/NodeNexus/BuildPDF">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="wrap" aria-label="Pictures"><div class="shots first"><figure><div class="tall"><img src="shots/library.png" alt="Library with documents and folders" width="540" height="1110" loading="lazy"><img src="shots/reader.png" alt="A document in the reader" width="540" height="1110" loading="lazy"><img src="shots/tools.png" alt="The tools" width="540" height="1110" loading="lazy"></div><figcaption>Library, reader and tools in version 1.0.1. The documents are examples.</figcaption></figure></div></section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Reads PDFs with zoom, search, bookmarks and night colours, and opens them where you stopped.</li><li>Adds text, pictures and your signature, and fills in forms.</li><li>Merges, splits, turns and shrinks documents, and sets or removes a password.</li><li>Copies the text out of a scan or a photo.</li><li>Works without the internet. The only thing it looks for online is a new version of itself.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><div class="text"><p>Version 0.1.0 is an early one: it cannot show documents or save results. Version 1.0.1 repairs that. The download page says which one it offers.</p></div><ol class="steps"><li><div>On your phone, open <a href="https://buildpdf-5ui9.onrender.com">the download page</a> and tap <strong>Download for Android</strong>. You need Android 9 or newer.</div></li><li><div>Allow the installation from your browser when Android asks.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Publish a new version</h2></div>
+<div><div class="text"><p>Put the signed file at <code>downloads/app-release.apk</code>, then let the script write <code>update.json</code>:</p>
+<pre tabindex="0"><code>node scripts/generate-manifest.js --notes &quot;What changed&quot;</code></pre>
+<p>It reads the version from the file, so you cannot type a wrong one. Commit both files. <a href="https://render.com">Render</a> publishes them by itself, and installed apps offer the update when its <code>versionCode</code> is higher than theirs.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What is in update.json</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">Meaning</th></tr></thead><tbody><tr role="row"><td role="cell"><code>versionCode</code></td><td role="cell">a whole number that grows with every version</td></tr><tr role="row"><td role="cell"><code>versionName</code></td><td role="cell">the version people see</td></tr><tr role="row"><td role="cell"><code>apkUrl</code></td><td role="cell">where the app downloads the file</td></tr><tr role="row"><td role="cell"><code>sha256</code>, <code>size</code></td><td role="cell">checksum and size of that file; the app refuses anything else</td></tr><tr role="row"><td role="cell"><code>releaseNotes</code></td><td role="cell">what changed</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Try the page on your computer</h2></div>
+<div><div class="text">
+<pre tabindex="0"><code>node scripts/serve.js</code></pre>
+<p>It has no packages to install.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>This repository holds the page and the finished app, not the source code of the app.</li><li>Highlights and notes stay in the app. They are not written into the PDF.</li><li>Keep the signing key safe and out of Git. Without it, installed apps cannot be updated.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The tests compare <code>update.json</code> with the app file: version, size and checksum have to match.</p></div><pre tabindex="0"><code>npm test</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../DiscordBot/"><span>Next project</span><b>Discord voice keeper</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+
+</body>
+</html>
